@@ -22,8 +22,13 @@ This repository contains the work for the COMP 6710 research project on TypeScri
 The supplied dataset was extracted and scanned locally. The inventory identified 430 top-level repositories; 285 met the 5% TypeScript-related-file threshold. The scan counted .ts, .tsx, .mts, and .cts files. Hidden files were excluded by the scan method. Of the 285 qualifying repositories, 273 had a root package.json with at least one npm script. These 273 are configuration-based runnable candidates, not individually verified executions. Three selected repositories were copied into a temporary Codespace workspace and successfully tested. The dataset and temporary repository copies are not included in this repository.
 
 ## Executed repositories
+The following repositories were successfully executed:
 
-See [RUNNABLE.md](RUNNABLE.md) for the three repositories actually executed and their test results, as well as the larger candidate list.
+- Chakroun-Anas-turbo-console-log
+- sql-formatter-org-sql-formatter
+- VSCodeVim-Vim
+
+See [RUNNABLE.md](RUNNABLE.md) for execution details and the full candidate list.
 
 ## Task 3: Property-based testing
 
