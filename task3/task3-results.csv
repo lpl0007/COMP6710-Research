@@ -25,14 +25,14 @@ Chakroun-Anas-turbo-console-log/src/debug-message/js/JSDebugMessage/msg/msg.ts,N
 Chakroun-Anas-turbo-console-log/src/debug-message/js/JSDebugMessageAnonymous.ts,NOT_TESTED,NOT_IDENTIFIED,NOT_TESTED,NA,NA,NA,NOT_RUN,NA
 Chakroun-Anas-turbo-console-log/src/debug-message/js/JSDebugMessageLine/JSDebugMessageLine.ts,NOT_TESTED,NOT_IDENTIFIED,NOT_TESTED,NA,NA,NA,NOT_RUN,NA
 Chakroun-Anas-turbo-console-log/src/debug-message/js/JSDebugMessageLine/helpers/arrayLine.ts,NOT_TESTED,NOT_IDENTIFIED,NOT_TESTED,NA,NA,NA,NOT_RUN,NA
-Chakroun-Anas-turbo-console-log/src/debug-message/js/JSDebugMessageLine/helpers/closingElementLine.ts,finds the line where generated curly braces balance,closingElementLine,PASS,Property invariant described by test case,100 generated documents; expected balancing line,NA,NA,"openingLine, extraLines"
-Chakroun-Anas-turbo-console-log/src/debug-message/js/JSDebugMessageLine/helpers/closingElementLine.ts,stops at the last line when braces never balance,closingElementLine,PASS,Property invariant described by test case,100 generated documents; expected final line,NA,NA,lineCount
+Chakroun-Anas-turbo-console-log/src/debug-message/js/JSDebugMessageLine/helpers/closingElementLine.ts,finds the line where generated curly braces balance,closingElementLine,Passed,Property invariant described by test case,100 generated documents; expected balancing line,NA,NA,"openingLine, extraLines"
+Chakroun-Anas-turbo-console-log/src/debug-message/js/JSDebugMessageLine/helpers/closingElementLine.ts,stops at the last line when braces never balance,closingElementLine,Passed,Property invariant described by test case,100 generated documents; expected final line,NA,NA,lineCount
 Chakroun-Anas-turbo-console-log/src/debug-message/js/JSDebugMessageLine/helpers/functionAssignmentLine.ts,NOT_TESTED,NOT_IDENTIFIED,NOT_TESTED,NA,NA,NA,NOT_RUN,NA
 Chakroun-Anas-turbo-console-log/src/debug-message/js/JSDebugMessageLine/helpers/functionCallLine.ts,NOT_TESTED,NOT_IDENTIFIED,NOT_TESTED,NA,NA,NA,NOT_RUN,NA
 Chakroun-Anas-turbo-console-log/src/debug-message/js/JSDebugMessageLine/helpers/functionClosedLine.ts,NOT_TESTED,NOT_IDENTIFIED,NOT_TESTED,NA,NA,NA,NOT_RUN,NA
 Chakroun-Anas-turbo-console-log/src/debug-message/js/JSDebugMessageLine/helpers/index.ts,NOT_TESTED,NOT_IDENTIFIED,NOT_TESTED,NA,NA,NA,NOT_RUN,NA
-Chakroun-Anas-turbo-console-log/src/debug-message/js/JSDebugMessageLine/helpers/locOpenedClosedElementOccurrences.ts,counts parentheses correctly for generated strings,locOpenedClosedElementOccurrences,PASS,Property invariant described by test case,100 generated strings; parentheses counts checked against regex counts,NA,NA,string
-Chakroun-Anas-turbo-console-log/src/debug-message/js/JSDebugMessageLine/helpers/locOpenedClosedElementOccurrences.ts,counts curly braces correctly for generated strings,locOpenedClosedElementOccurrences,PASS,Property invariant described by test case,100 generated strings; curly-brace counts checked against regex counts,NA,NA,string
+Chakroun-Anas-turbo-console-log/src/debug-message/js/JSDebugMessageLine/helpers/locOpenedClosedElementOccurrences.ts,counts parentheses correctly for generated strings,locOpenedClosedElementOccurrences,Passed,Property invariant described by test case,100 generated strings; parentheses counts checked against regex counts,NA,NA,string
+Chakroun-Anas-turbo-console-log/src/debug-message/js/JSDebugMessageLine/helpers/locOpenedClosedElementOccurrences.ts,counts curly braces correctly for generated strings,locOpenedClosedElementOccurrences,Passed,Property invariant described by test case,100 generated strings; curly-brace counts checked against regex counts,NA,NA,string
 Chakroun-Anas-turbo-console-log/src/debug-message/js/JSDebugMessageLine/helpers/nullishCoalescingLine.ts,NOT_TESTED,NOT_IDENTIFIED,NOT_TESTED,NA,NA,NA,NOT_RUN,NA
 Chakroun-Anas-turbo-console-log/src/debug-message/js/JSDebugMessageLine/helpers/objectLiteralLine.ts,NOT_TESTED,NOT_IDENTIFIED,NOT_TESTED,NA,NA,NA,NOT_RUN,NA
 Chakroun-Anas-turbo-console-log/src/debug-message/js/JSDebugMessageLine/helpers/primitiveAssignmentLine.ts,NOT_TESTED,NOT_IDENTIFIED,NOT_TESTED,NA,NA,NA,NOT_RUN,NA
@@ -326,10 +326,10 @@ VSCodeVim-Vim/src/util/os.ts,NOT_TESTED,NOT_IDENTIFIED,NOT_TESTED,NA,NA,NA,NOT_R
 VSCodeVim-Vim/src/util/path.ts,NOT_TESTED,NOT_IDENTIFIED,NOT_TESTED,NA,NA,NA,NOT_RUN,NA
 VSCodeVim-Vim/src/util/specialKeys.ts,NOT_TESTED,NOT_IDENTIFIED,NOT_TESTED,NA,NA,NA,NOT_RUN,NA
 VSCodeVim-Vim/src/util/statusBarTextUtils.ts,NOT_TESTED,NOT_IDENTIFIED,NOT_TESTED,NA,NA,NA,NOT_RUN,NA
-VSCodeVim-Vim/src/util/util.ts,clamp always returns a value within the bounds,clamp,PASS,Property invariant described by test case,100 generated integer triples; result within normalized bounds,NA,NA,"num, a, b"
-VSCodeVim-Vim/src/util/util.ts,clamp is idempotent,clamp,PASS,Property invariant described by test case,100 generated integer triples; clamping twice equals once,NA,NA,"num, a, b"
-VSCodeVim-Vim/src/util/util.ts,isHighSurrogate matches the UTF-16 high-surrogate range,isHighSurrogate,PASS,Property invariant described by test case,100 generated code points; result matches D800-D BFF range,NA,NA,code
-VSCodeVim-Vim/src/util/util.ts,isLowSurrogate matches the UTF-16 low-surrogate range,isLowSurrogate,PASS,Property invariant described by test case,100 generated code points; result matches DC00-DFFF range,NA,NA,code
+VSCodeVim-Vim/src/util/util.ts,clamp always returns a value within the bounds,clamp,Passed,Property invariant described by test case,100 generated integer triples; result within normalized bounds,NA,NA,"num, a, b"
+VSCodeVim-Vim/src/util/util.ts,clamp is idempotent,clamp,Passed,Property invariant described by test case,100 generated integer triples; clamping twice equals once,NA,NA,"num, a, b"
+VSCodeVim-Vim/src/util/util.ts,isHighSurrogate matches the UTF-16 high-surrogate range,isHighSurrogate,Passed,Property invariant described by test case,100 generated code points; result matches D800-D BFF range,NA,NA,code
+VSCodeVim-Vim/src/util/util.ts,isLowSurrogate matches the UTF-16 low-surrogate range,isLowSurrogate,Passed,Property invariant described by test case,100 generated code points; result matches DC00-DFFF range,NA,NA,code
 VSCodeVim-Vim/src/util/vscodeContext.ts,NOT_TESTED,NOT_IDENTIFIED,NOT_TESTED,NA,NA,NA,NOT_RUN,NA
 VSCodeVim-Vim/src/vimscript/exCommand.ts,NOT_TESTED,NOT_IDENTIFIED,NOT_TESTED,NA,NA,NA,NOT_RUN,NA
 VSCodeVim-Vim/src/vimscript/exCommandParser.ts,NOT_TESTED,NOT_IDENTIFIED,NOT_TESTED,NA,NA,NA,NOT_RUN,NA
@@ -516,12 +516,12 @@ sql-formatter-org-sql-formatter/src/parser/ast.ts,NOT_TESTED,NOT_IDENTIFIED,NOT_
 sql-formatter-org-sql-formatter/src/parser/createParser.ts,NOT_TESTED,NOT_IDENTIFIED,NOT_TESTED,NA,NA,NA,NOT_RUN,NA
 sql-formatter-org-sql-formatter/src/parser/grammar.ts,NOT_TESTED,NOT_IDENTIFIED,NOT_TESTED,NA,NA,NA,NOT_RUN,NA
 sql-formatter-org-sql-formatter/src/sqlFormatter.ts,NOT_TESTED,NOT_IDENTIFIED,NOT_TESTED,NA,NA,NA,NOT_RUN,NA
-sql-formatter-org-sql-formatter/src/utils.ts,dedupe returns only unique strings,dedupe,PASS,Property invariant described by test case,100 generated arrays; output equals unique input values,NA,NA,string[]
-sql-formatter-org-sql-formatter/src/utils.ts,last returns the final element or undefined for an empty array,last,PASS,Property invariant described by test case,100 generated arrays; final item or undefined,NA,NA,string[]
-sql-formatter-org-sql-formatter/src/utils.ts,sortByLengthDesc orders strings by descending length,sortByLengthDesc,PASS,Property invariant described by test case,100 generated arrays; descending lengths and preserved elements,NA,NA,string[]
-sql-formatter-org-sql-formatter/src/utils.ts,maxLength returns the longest string length,maxLength,PASS,Property invariant described by test case,100 generated arrays; maximum length equals reference calculation,NA,NA,string[]
-sql-formatter-org-sql-formatter/src/utils.ts,equalizeWhitespace replaces whitespace sequences with one space,equalizeWhitespace,PASS,Property invariant described by test case,100 generated strings; whitespace sequences normalized,NA,NA,string
-sql-formatter-org-sql-formatter/src/utils.ts,isMultiline agrees with whether a string contains a newline,isMultiline,PASS,Property invariant described by test case,100 generated strings; result matches newline presence,NA,NA,string
+sql-formatter-org-sql-formatter/src/utils.ts,dedupe returns only unique strings,dedupe,Passed,Property invariant described by test case,100 generated arrays; output equals unique input values,NA,NA,string[]
+sql-formatter-org-sql-formatter/src/utils.ts,last returns the final element or undefined for an empty array,last,Passed,Property invariant described by test case,100 generated arrays; final item or undefined,NA,NA,string[]
+sql-formatter-org-sql-formatter/src/utils.ts,sortByLengthDesc orders strings by descending length,sortByLengthDesc,Passed,Property invariant described by test case,100 generated arrays; descending lengths and preserved elements,NA,NA,string[]
+sql-formatter-org-sql-formatter/src/utils.ts,maxLength returns the longest string length,maxLength,Passed,Property invariant described by test case,100 generated arrays; maximum length equals reference calculation,NA,NA,string[]
+sql-formatter-org-sql-formatter/src/utils.ts,equalizeWhitespace replaces whitespace sequences with one space,equalizeWhitespace,Passed,Property invariant described by test case,100 generated strings; whitespace sequences normalized,NA,NA,string
+sql-formatter-org-sql-formatter/src/utils.ts,isMultiline agrees with whether a string contains a newline,isMultiline,Passed,Property invariant described by test case,100 generated strings; result matches newline presence,NA,NA,string
 sql-formatter-org-sql-formatter/src/validateConfig.ts,NOT_TESTED,NOT_IDENTIFIED,NOT_TESTED,NA,NA,NA,NOT_RUN,NA
 sql-formatter-org-sql-formatter/test/behavesLikeDb2Formatter.ts,NOT_TESTED,NOT_IDENTIFIED,NOT_TESTED,NA,NA,NA,NOT_RUN,NA
 sql-formatter-org-sql-formatter/test/behavesLikeMariaDbFormatter.ts,NOT_TESTED,NOT_IDENTIFIED,NOT_TESTED,NA,NA,NA,NOT_RUN,NA

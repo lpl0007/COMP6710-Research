@@ -11,19 +11,19 @@ This repository contains the work for the COMP 6710 research project on TypeScri
 
 ## Repository structure
 
-- 	task2/ — repository inventory, execution evidence, and Task 2 results.
-- 	task3/ — fast-check results and the Task 3 CSV.
-- 	task4/ — race-condition analysis, notes, and the Task 4 CSV.
+- task2/ — repository inventory, execution evidence, and Task 2 results.
+- task3/ — fast-check results and the Task 3 CSV.
+- task4/ — race-condition analysis, notes, and the Task 4 CSV.
 - docs/ — research notes and methodology.
-- RUNNABLE.md — repositories successfully executed.
+- RUNNABLE.md — configuration-based runnable candidates and verified executions.
 
 ## Dataset and inventory
 
-The supplied dataset was extracted and scanned locally. The inventory identified 430 top-level repositories; 285 met the 5% TypeScript-related-file threshold. The scan counted .ts, .tsx, .mts, and .cts files. Hidden files were excluded by the scan method. Three selected repositories were copied into a temporary Codespace workspace for execution. The dataset and temporary repository copies are not included in this repository.
+The supplied dataset was extracted and scanned locally. The inventory identified 430 top-level repositories; 285 met the 5% TypeScript-related-file threshold. The scan counted .ts, .tsx, .mts, and .cts files. Hidden files were excluded by the scan method. Of the 285 qualifying repositories, 273 had a root package.json with at least one npm script. These 273 are configuration-based runnable candidates, not individually verified executions. Three selected repositories were copied into a temporary Codespace workspace and successfully tested. The dataset and temporary repository copies are not included in this repository.
 
 ## Executed repositories
 
-See [RUNNABLE.md](RUNNABLE.md) for the three repositories successfully executed and their test results.
+See [RUNNABLE.md](RUNNABLE.md) for the three repositories actually executed and their test results, as well as the larger candidate list.
 
 ## Task 3: Property-based testing
 
@@ -31,7 +31,7 @@ The Task 3 CSV contains 597 file entries: 14 passing property-test cases and 583
 
 ## Task 4: Race-condition analysis
 
-Seven source entries were reviewed and recorded in 	task4/race-results.csv. No race condition was dynamically confirmed. The review identified potential concurrency concerns for further investigation, but static inspection alone cannot establish that a race exists or prove that the reviewed code is race-free. The fast-check scheduler API was examined, but a scheduler-driven test against the production code was not completed.
+Seven source entries were reviewed and recorded in task4/race-results.csv. No race condition was dynamically confirmed. The review identified potential concurrency concerns for further investigation, but static inspection alone cannot establish that a race exists or prove that the reviewed code is race-free. The fast-check scheduler API was examined, but a scheduler-driven test against the production code was not completed.
 
 ## Scope and limitations
 
