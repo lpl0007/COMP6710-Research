@@ -98,7 +98,7 @@ with OUTPUT.open('w', newline='', encoding='utf-8') as f:
     writer.writeheader()
     writer.writerows(sorted(rows, key=lambda row: row['FilePath']))
 
-tested = sum(row['Status'] == 'PASS' for row in rows)
+tested = sum(row['Status'] == 'Passed' for row in rows)
 untested = sum(row['Status'] == 'NOT_TESTED' for row in rows)
 print(f'Created {OUTPUT}')
 print(f'Rows: {len(rows)} | PASS property cases: {tested} | NOT_TESTED files: {untested}')
