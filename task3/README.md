@@ -14,7 +14,7 @@ Property-based tests were added to each repository and executed using its existi
 
 ## Results
 
-The generated `task3-results.csv` contains:
+The `task3-results.csv` file contains:
 
 - 14 passing property-test entries.
 - 583 TypeScript files marked `NOT_TESTED`.
@@ -26,7 +26,18 @@ The 14 passing entries represent 1,400 generated test cases across 11 functions.
 
 ## Usage
 
-From the project root, run:
+The committed `task3-results.csv` is the final Task 3 results file.
+
+The report generator can recreate the CSV, but it requires local copies of the three executed repositories in the `research-repos/` directory at the project root. These repository copies are not included in this submission.
+
+If the required repository copies are available, run the following command from the project root:
 
 ```bash
 python3 task3/generate_task3_report.py
+```
+
+The generator scans the local repository copies and writes the results to `task3/task3-results.csv`.
+
+## Limitations
+
+Property-based tests were implemented for selected functions rather than every function in every TypeScript file. The `NOT_TESTED` entries document this limitation explicitly. Passing property tests demonstrate the tested properties for generated inputs; they do not prove correctness for all possible inputs.
