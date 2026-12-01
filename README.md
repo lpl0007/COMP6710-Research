@@ -1,37 +1,38 @@
 # COMP 6710 Research Project
 
-This repository contains the work for the COMP 6710 research project on testing TypeScript-based Visual Studio Code extensions.
+This repository contains the work for the COMP 6710 research project on TypeScript-based Visual Studio Code extensions.
 
 ## Project workflow
 
-1. **TypeScript familiarization** — review the TypeScript language and tooling.
-2. **Repository identification and execution** — inspect the provided VS Code extension dataset, identify repositories with at least 5% TypeScript-related files, and determine which repositories are runnable.
-3. **Automated testing with fast-check** — develop and run property-based tests for TypeScript files/functions in the runnable repositories.
-4. **Race-condition detection** — develop and apply a methodology for detecting race conditions.
+1. TypeScript language and tooling familiarization.
+2. Dataset inventory: identify repositories with at least 5% TypeScript-related files and evaluate execution.
+3. Property-based testing using fast-check.
+4. Race-condition detection methodology based on the fast-check scheduler tutorial.
 
 ## Repository structure
 
-```text
-COMP6710-Research/
-├── dataset/          # Dataset location/instructions (check redistribution permissions first)
-├── task2/            # Repository identification and execution scripts/results
-├── task3/            # fast-check testing programs, instructions, and CSV results
-├── task4/            # Race-condition detection programs, instructions, and CSV results
-├── docs/             # Research notes and methodology
-├── RUNNABLE.md       # List of repositories that successfully run
-└── README.md
-```
+- 	task2/ — repository inventory, execution evidence, and Task 2 results.
+- 	task3/ — fast-check results and the Task 3 CSV.
+- 	task4/ — race-condition analysis, notes, and the Task 4 CSV.
+- docs/ — research notes and methodology.
+- RUNNABLE.md — repositories successfully executed.
 
-## Dataset
+## Dataset and inventory
 
-The assignment references an archive named `yzz0229-VSCODE-DATA.zip`. Access to the archive is currently unresolved. The dataset will be added or referenced here once access and any redistribution restrictions are clarified.
+The supplied dataset was extracted and scanned locally. The inventory identified 430 top-level repositories; 285 met the 5% TypeScript-related-file threshold. The scan counted .ts, .tsx, .mts, and .cts files. Hidden files were excluded by the scan method. Three selected repositories were copied into a temporary Codespace workspace for execution. The dataset and temporary repository copies are not included in this repository.
 
-## Status
+## Executed repositories
 
-- [ ] Review TypeScript basics
-- [ ] Obtain the provided dataset
-- [ ] Identify repositories meeting the 5% TypeScript-related-file threshold
-- [ ] Determine which repositories are runnable
-- [ ] Implement fast-check testing and generate the Task 3 CSV
-- [ ] Implement race-condition detection and generate the Task 4 CSV
-- [ ] Complete documentation and verify deliverables
+See [RUNNABLE.md](RUNNABLE.md) for the three repositories successfully executed and their test results.
+
+## Task 3: Property-based testing
+
+The Task 3 CSV contains 597 file entries: 14 passing property-test cases and 583 entries marked NOT_TESTED. The implemented tests exercised 11 distinct functions across the three executed repositories, with 100 generated cases per property (1,400 generated cases total). The tests cover selected functions; they do not satisfy complete function-level testing of every TypeScript file. The CSV distinguishes tested functions from files that were not tested.
+
+## Task 4: Race-condition analysis
+
+Seven source entries were reviewed and recorded in 	task4/race-results.csv. No race condition was dynamically confirmed. The review identified potential concurrency concerns for further investigation, but static inspection alone cannot establish that a race exists or prove that the reviewed code is race-free. The fast-check scheduler API was examined, but a scheduler-driven test against the production code was not completed.
+
+## Scope and limitations
+
+The results document what was actually executed and observed. A passing property test does not establish correctness for all possible inputs, and a static race review does not prove the absence of concurrency defects.
