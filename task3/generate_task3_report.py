@@ -58,7 +58,7 @@ for repo_name, files in TESTED.items():
                 'FilePath': f'{repo_name}/{source_file}',
                 'TestCaseName': test_name,
                 'FunctionName': function,
-                'Status': 'PASS',
+                'Status': 'Passed',
                 'ExpectedValue': 'Property invariant described by test case',
                 'ProvidedValue': provided,
                 'ErrorMessage': 'NA',
