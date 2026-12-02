@@ -1,0 +1,97 @@
+diff --git a/test/jumpTracker.test.ts b/test/jumpTracker.test.ts
+index a71fc890..e3b8a927 100644
+--- a/test/jumpTracker.test.ts
++++ b/test/jumpTracker.test.ts
+@@ -1,5 +1,9 @@
+ import * as assert from 'assert';
+ import * as vscode from 'vscode';
++import * as fc from 'fast-check';
++import * as sinon from 'sinon';
++import * as os from 'os';
++import { Globals } from '../src/globals';
+ 
+ import { Jump } from './../src/jumps/jump';
+ import { JumpTracker } from '../src/jumps/jumpTracker';
+@@ -8,6 +12,7 @@ import { Position } from 'vscode';
+ import { ITestObject, newTest, newTestSkip } from './testSimplifier';
+ 
+ suite('Record and navigate jumps', () => {
++  Globals.extensionStoragePath = os.tmpdir();
+   suiteSetup(setupWorkspace);
+ 
+   const newJumpTest = (options: ITestObject | Omit<ITestObject, 'title'>) => {
+@@ -38,6 +43,74 @@ suite('Record and navigate jumps', () => {
+     const file3 = jump(0, 0, 'file3');
+     const file4 = jump(0, 0, 'file4');
+     const range = (n: number) => Array.from(Array(n).keys());
++    test('Reproduces overlapping history navigation race', async () => {
++      await fc.assert(
++        fc.asyncProperty(fc.scheduler(), async (scheduler) => {
++          const jumpTracker = new JumpTracker();
++
++          const makeJump = (fileName: string) =>
++            new Jump({
++              document: { fileName } as vscode.TextDocument,
++              position: new Position(0, 0),
++            });
++
++          const from1 = makeJump('file1');
++          const to1 = makeJump('file2');
++          const from2 = makeJump('file2');
++          const to2 = makeJump('file3');
++
++          const jumpPairs: Record<string, [Jump, Jump]> = {
++            file2: [from1, to1],
++            file3: [from2, to2],
++          };
++
++          let navigationEvents = 0;
++          let releaseEvents!: () => void;
++          const eventGate = new Promise<void>((resolve) => {
++            releaseEvents = resolve;
++          });
++          const scheduledOpen = scheduler.scheduleFunction(
++          async (document: vscode.TextDocument) => {
++            await eventGate;
++
++            const [from, to] = jumpPairs[document.fileName];
++            navigationEvents++;
++            jumpTracker.handleFileJump(from, to);
++
++            
++
++            return {} as vscode.TextEditor;
++          },
++        );
++
++          const openStub = sinon
++            .stub(vscode.window, 'showTextDocument')
++            .callsFake((uri: vscode.Uri) =>
++              scheduledOpen(uri as unknown as vscode.TextDocument),
++            );
++
++          try {
++            const performFileJump = (jumpTracker as any).performFileJump.bind(jumpTracker);
++
++            const firstNavigation = performFileJump(to1, {} as any);
++            const secondNavigation = performFileJump(to2, {} as any);
++            releaseEvents();
++
++            await scheduler.waitAll();
++            assert.strictEqual(navigationEvents, 2, 'Both navigation events should execute');
++            await Promise.all([firstNavigation, secondNavigation]);
++
++            assert.strictEqual(
++              jumpTracker.jumps.length,
++              1,
++              'Overlapping history navigations reproduce an unexpected jump-history entry',
++            );
++          } finally {
++            openStub.restore();
++          }
++        }),
++      );
++    });
+ 
+     test('Can record jumps between files', async () => {
+       const jumpTracker = new JumpTracker();

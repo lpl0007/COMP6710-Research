@@ -76,3 +76,29 @@ or repository is free of race conditions.
 The scheduler test demonstrates a reproducible interleaving in the
 reviewed JumpTracker implementation. It does not establish the prevalence
 or impact of the issue in all real-world usage scenarios.
+
+## Scheduler Test Source
+
+The file `jumpTracker-scheduler-test.patch` contains the fast-check scheduler test used to reproduce the race condition in `VSCodeVim-Vim`.
+
+The patch was created against VSCodeVim/Vim commit:
+
+`2805fb4dc454f83fa085232212e3b8697c25dbb9`
+
+To reproduce the test:
+
+1. Check out the commit above in a local copy of VSCodeVim/Vim.
+2. Apply the patch from the root of that repository:
+
+   ```bash
+   git apply /path/to/jumpTracker-scheduler-test.patch
+   ```
+3. Install dependencies and run the focused test:
+
+   ```bash
+   yarn install --frozen-lockfile
+   yarn build-test
+   MOCHA_GREP="Reproduces overlapping history navigation race" xvfb-run -a yarn test
+   ```
+
+Run these commands from the VSCodeVim-Vim repository root.
