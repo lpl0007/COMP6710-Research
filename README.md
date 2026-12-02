@@ -72,3 +72,6 @@ paths did not produce confirmed races; this does not prove they are race-free.
 ## Scope and limitations
 
 The results document what was actually executed and observed. A passing property test does not establish correctness for all possible inputs, and a static race review does not prove the absence of concurrency defects.
+
+## AI Acknowledgment
+The author would like to acknowledge the use of GitHub Copilot, an AI-powered coding assistant developed by GitHub, in the preparation of this assignment. GitHub Copilot was used to assist with debugging, identifying and resolving minor code issues, refining implementation details, and improving code quality.
