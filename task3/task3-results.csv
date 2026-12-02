@@ -507,9 +507,13 @@ sql-formatter-org-sql-formatter/src/lexer/Tokenizer.ts,NOT_TESTED,NOT_IDENTIFIED
 sql-formatter-org-sql-formatter/src/lexer/TokenizerEngine.ts,NOT_TESTED,NOT_IDENTIFIED,NOT_TESTED,NA,NA,NA,NOT_RUN,NA
 sql-formatter-org-sql-formatter/src/lexer/TokenizerOptions.ts,NOT_TESTED,NOT_IDENTIFIED,NOT_TESTED,NA,NA,NA,NOT_RUN,NA
 sql-formatter-org-sql-formatter/src/lexer/disambiguateTokens.ts,NOT_TESTED,NOT_IDENTIFIED,NOT_TESTED,NA,NA,NA,NOT_RUN,NA
-sql-formatter-org-sql-formatter/src/lexer/lineColFromIndex.ts,NOT_TESTED,NOT_IDENTIFIED,NOT_TESTED,NA,NA,NA,NOT_RUN,NA
+sql-formatter-org-sql-formatter/src/lexer/lineColFromIndex.ts,lineColFromIndex reports the correct line and column at each line start,lineColFromIndex,Passed,Property invariant described by test case,100 generated line arrays; line and column verified at each line start,NA,NA,"string[], line index"
 sql-formatter-org-sql-formatter/src/lexer/regexFactory.ts,NOT_TESTED,NOT_IDENTIFIED,NOT_TESTED,NA,NA,NA,NOT_RUN,NA
-sql-formatter-org-sql-formatter/src/lexer/regexUtil.ts,NOT_TESTED,NOT_IDENTIFIED,NOT_TESTED,NA,NA,NA,NOT_RUN,NA
+sql-formatter-org-sql-formatter/src/lexer/regexUtil.ts,escapeRegExp produces a regex that matches the original string literally,escapeRegExp,Passed,Property invariant described by test case,100 generated strings; escaped regex matches the original exactly,NA,NA,string
+sql-formatter-org-sql-formatter/src/lexer/regexUtil.ts,toCaseInsensitivePattern matches uppercase and lowercase ASCII input,toCaseInsensitivePattern,Passed,Property invariant described by test case,100 generated alphabetic strings; both cases match,NA,NA,string
+sql-formatter-org-sql-formatter/src/lexer/regexUtil.ts,withDashes matches one or more dash-separated pattern copies,withDashes,Passed,Property invariant described by test case,100 generated arrays; repeated pattern segments match,NA,NA,string
+sql-formatter-org-sql-formatter/src/lexer/regexUtil.ts,prefixesPattern respects required and optional prefixes,prefixesPattern,Passed,Property invariant described by test case,100 generated prefix arrays; required and optional behavior verified,NA,NA,string[]
+sql-formatter-org-sql-formatter/src/lexer/regexUtil.ts,patternToRegex matches the supplied pattern at the current position,patternToRegex,Passed,Property invariant described by test case,100 generated strings; regex matches escaped input,NA,NA,string
 sql-formatter-org-sql-formatter/src/lexer/token.ts,NOT_TESTED,NOT_IDENTIFIED,NOT_TESTED,NA,NA,NA,NOT_RUN,NA
 sql-formatter-org-sql-formatter/src/parser/LexerAdapter.ts,NOT_TESTED,NOT_IDENTIFIED,NOT_TESTED,NA,NA,NA,NOT_RUN,NA
 sql-formatter-org-sql-formatter/src/parser/ast.ts,NOT_TESTED,NOT_IDENTIFIED,NOT_TESTED,NA,NA,NA,NOT_RUN,NA
@@ -594,5 +598,6 @@ sql-formatter-org-sql-formatter/test/unit/NestedComment.test.ts,NOT_TESTED,NOT_I
 sql-formatter-org-sql-formatter/test/unit/Parser.test.ts,NOT_TESTED,NOT_IDENTIFIED,NOT_TESTED,NA,NA,NA,NOT_RUN,NA
 sql-formatter-org-sql-formatter/test/unit/Tokenizer.test.ts,NOT_TESTED,NOT_IDENTIFIED,NOT_TESTED,NA,NA,NA,NOT_RUN,NA
 sql-formatter-org-sql-formatter/test/unit/expandPhrases.test.ts,NOT_TESTED,NOT_IDENTIFIED,NOT_TESTED,NA,NA,NA,NOT_RUN,NA
+sql-formatter-org-sql-formatter/test/unit/regexAndPosition.property.test.ts,NOT_TESTED,NOT_IDENTIFIED,NOT_TESTED,NA,NA,NA,NOT_RUN,NA
 sql-formatter-org-sql-formatter/test/unit/tabularStyle.test.ts,NOT_TESTED,NOT_IDENTIFIED,NOT_TESTED,NA,NA,NA,NOT_RUN,NA
 sql-formatter-org-sql-formatter/test/unit/utils.property.test.ts,NOT_TESTED,NOT_IDENTIFIED,NOT_TESTED,NA,NA,NA,NOT_RUN,NA

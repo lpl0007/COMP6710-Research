@@ -16,13 +16,17 @@ Property-based tests were added to each repository and executed using its existi
 
 The `task3-results.csv` file contains:
 
-- 14 passing property-test entries.
-- 583 TypeScript files marked `NOT_TESTED`.
-- 597 total rows.
+- 20 passing property-test entries.
+- 582 TypeScript files marked `NOT_TESTED`.
+- 602 total rows (excluding the header).
 
-The 14 passing entries represent 1,400 generated test cases across 11 functions.
+The 20 passing entries represent 2,000 generated test cases across 17 functions.
 
 `NOT_TESTED` means that a file was identified but was not covered by the completed property tests. It does not indicate a test failure.
+
+## Function Inventory
+
+The supplementary `function-inventory.csv` records function-like declarations identified through TypeScript AST analysis across the three executed repositories. It contains 4,394 declarations across 483 TypeScript files, including functions, arrow functions, methods, constructors, and accessors. The inventory documents the analysis scope; it does not mean every listed function received a property-based test.
 
 ## Usage
 

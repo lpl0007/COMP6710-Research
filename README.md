@@ -32,7 +32,7 @@ See [RUNNABLE.md](RUNNABLE.md) for execution details and the full candidate list
 
 ## Task 3: Property-based testing
 
-The Task 3 CSV contains 597 file entries: 14 passing property-test cases and 583 entries marked NOT_TESTED. The implemented tests exercised 11 distinct functions across the three executed repositories, with 100 generated cases per property (1,400 generated cases total). The tests cover selected functions; they do not satisfy complete function-level testing of every TypeScript file. The CSV distinguishes tested functions from files that were not tested.
+The Task 3 CSV contains 602 file entries: 20 passing property-test cases and 582 entries marked NOT_TESTED. The implemented tests exercised 17 distinct functions across the three executed repositories, with 100 generated cases per property (2,000 generated cases total). The tests cover selected functions; they do not satisfy complete function-level testing of every TypeScript file. The CSV distinguishes tested functions from files that were not tested.
 
 ## Task 4: Race-condition analysis
 

@@ -27,6 +27,16 @@ TESTED = {
             ('equalizeWhitespace replaces whitespace sequences with one space', 'equalizeWhitespace', 'string', '100 generated strings; whitespace sequences normalized'),
             ('isMultiline agrees with whether a string contains a newline', 'isMultiline', 'string', '100 generated strings; result matches newline presence'),
         ],
+        'src/lexer/regexUtil.ts': [
+            ('escapeRegExp produces a regex that matches the original string literally', 'escapeRegExp', 'string', '100 generated strings; escaped regex matches the original exactly'),
+            ('toCaseInsensitivePattern matches uppercase and lowercase ASCII input', 'toCaseInsensitivePattern', 'string', '100 generated alphabetic strings; both cases match'),
+            ('withDashes matches one or more dash-separated pattern copies', 'withDashes', 'string', '100 generated arrays; repeated pattern segments match'),
+            ('prefixesPattern respects required and optional prefixes', 'prefixesPattern', 'string[]', '100 generated prefix arrays; required and optional behavior verified'),
+            ('patternToRegex matches the supplied pattern at the current position', 'patternToRegex', 'string', '100 generated strings; regex matches escaped input'),
+        ],
+        'src/lexer/lineColFromIndex.ts': [
+            ('lineColFromIndex reports the correct line and column at each line start', 'lineColFromIndex', 'string[], line index', '100 generated line arrays; line and column verified at each line start'),
+        ],
     },
     'VSCodeVim-Vim': {
         'src/util/util.ts': [
@@ -94,7 +104,7 @@ for repo_name in TESTED:
 
 OUTPUT.parent.mkdir(parents=True, exist_ok=True)
 with OUTPUT.open('w', newline='', encoding='utf-8') as f:
-    writer = csv.DictWriter(f, fieldnames=FIELDS)
+    writer = csv.DictWriter(f, fieldnames=FIELDS, lineterminator='\n')
     writer.writeheader()
     writer.writerows(sorted(rows, key=lambda row: row['FilePath']))
 
