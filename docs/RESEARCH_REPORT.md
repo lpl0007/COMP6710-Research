@@ -7,7 +7,9 @@ repositories, applied selected fast-check properties to three source
 checkouts, and dynamically investigated one asynchronous history-navigation
 race. The preserved inventory records 430 repositories and 285 meeting the
 5% TypeScript threshold. The focused Task 3 runs passed 23 properties over
-2,300 generated cases. The Task 4 scheduler test reproduced an unexpected
+2,300 generated cases, a total derived from 23 properties and 100 runs
+configured per property in the committed sources; runner logs do not print
+the case total. The Task 4 scheduler test reproduced an unexpected
 JumpTracker history entry under overlapping navigation. These results are
 limited to the recorded inventory and selected code paths; the original
 Windows dataset was not available for recomputation in Codespaces.
@@ -54,7 +56,9 @@ and VSCodeVim.
 ## Methodology
 
 Task 3 adds properties to existing production functions in the three
-selected checkouts. Each property uses fast-check seed `6710` and 100 runs.
+selected checkouts. The committed property sources configure fast-check seed
+`6710` and 100 runs per property; these settings are not printed in the
+runner logs.
 The generated inputs and expected invariants are implemented in the
 preserved test sources. Focused commands, dependency versions, output logs,
 and run scope are listed in
@@ -86,8 +90,12 @@ and those suites were not rerun in the deadline verification.
 
 The official Task 3 CSV has 605 data rows: 23 `Passed` property entries and
 582 `NOT_TESTED` source files. The 23 properties cover 18 distinct
-functions, with 100 generated cases per property (2,300 cases total).
-All 23 properties passed in the documented seeded runs. The SQL Formatter
+functions. The committed sources configure 100 runs per property, so the
+2,300-case total is derived from those settings and the 23 passing properties,
+not directly printed by the logs. All 23 properties passed in the documented
+runs. The assignment specifies `Passed` or `Failed` for the CSV `Status`;
+`NOT_TESTED` is an additional value retained to distinguish uncovered files
+without calling them failures. The SQL Formatter
 focused test run reported 94.54% statements, 85.29% branches, 96.15%
 functions, and 94.11% lines across the source files included in that
 selected run; this is not repository-wide coverage. No counterexample was

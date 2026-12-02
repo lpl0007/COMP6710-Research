@@ -45,20 +45,24 @@ console logs are documented in
 
 The Task 3 CSV contains 605 data rows: 23 passing property-test entries and
 582 entries marked `NOT_TESTED`. The tests exercised 18 distinct functions
-with seed 6710 and 100 generated cases per property (2,300 total). These are
-focused experiments, not complete function-level testing of every TypeScript
-file. See [the report](docs/RESEARCH_REPORT.md) for methodology and
-limitations.
+with seed 6710 and 100 runs per property configured in the committed test
+sources. The 2,300-case total is derived from 23 passing properties times
+100 configured runs; the runner logs do not print the seed or generated-case
+total. These are focused experiments, not complete function-level testing of
+every TypeScript file. `NOT_TESTED` is an extra status beyond the assignment's
+`Passed`/`Failed` values, retained to identify uncovered files without
+mislabeling them as failures. See [the report](docs/RESEARCH_REPORT.md) for
+methodology and limitations.
 
 ## Task 4: Race-condition analysis
 
 Seven source entries were reviewed and recorded in
 `task4/race-results.csv`. One race condition was dynamically reproduced in
-VSCodeVim-Vim's `JumpTracker` using a fast-check scheduler test with seed
-6710. The test asserts the unexpected jump-history entry, so a passing test
-means the defect was reproduced, not fixed. The production implementation
-was not changed. The other reviewed paths did not produce confirmed races;
-this does not prove they are race-free.
+VSCodeVim-Vim's `JumpTracker`. The committed test source configures fast-check
+seed 6710; the runner log does not print it. The test asserts the unexpected
+jump-history entry, so a passing test means the defect was reproduced, not
+fixed. The production implementation was not changed. The other reviewed
+paths did not produce confirmed races; this does not prove they are race-free.
 
 ## Scope and limitations
 
