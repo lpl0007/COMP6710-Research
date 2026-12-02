@@ -50,7 +50,7 @@ environment but exited successfully with all selected tests passing.
 ## Scope and limitations
 
 The runs cover only the listed properties in three selected repositories.
-The 582 `NOT_TESTED` rows in `task3-results.csv` remain untested. The fixed
-seed makes these generated runs repeatable; it does not imply exhaustive
+The 582 `NOT_TESTED` files in `task3-coverage.csv` remain untested. The
+fixed seed makes these generated runs repeatable; it does not imply exhaustive
 input coverage. The older `generate_task3_report.py` is disabled because it
 previously assigned `Passed` from a static map without executing the tests.

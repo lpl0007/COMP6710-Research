@@ -13,8 +13,9 @@ against committed CSV and source evidence.
   meeting the 5% threshold.
 - `task2/Task2-Executable-Check.csv`: 285 unique qualifying repositories.
 - Of those rows, 275 have a package.json and 273 have at least one npm script.
-- `task3/task3-results.csv`: 605 rows, 23 `Passed`, 582 `NOT_TESTED`, and 18
-  distinct passed function names.
+- `task3/task3-results.csv`: 23 tested property rows, all `Passed`; the
+  separate coverage manifest contains 582 `NOT_TESTED` files. The archived
+  combined CSV preserves the prior 605 rows; 18 functions have passing tests.
 - `task3/function-inventory.csv`: 4,394 unique implementation inventory records.
 - `task4/race-results.csv`: seven reviewed source entries, of which one is `Y`.
 - Three local repository checkouts exist: Turbo Console Log, SQL Formatter, and
@@ -26,7 +27,7 @@ against committed CSV and source evidence.
 |---|---|---|---|
 | Critical | Inventory methodology is not represented by a reusable script and existing CSV percentages cannot be independently reproduced from a clean machine | `Task2-Inventory.csv`, README | Added `scripts/inventory_repositories.py` with explicit filtering and metric |
 | Critical | README claimed the original dataset was locally extracted, but this workspace has only three selected checkouts | README, dataset README | Remote dataset architecture and honest limitations added |
-| Critical | Task 3 CSV records 605 file rows, not 605 tested functions; its 23 `Passed` property entries have focused source and runner logs, but logs do not print seeds or generated-case totals | Task 3 CSV, source snapshots, and logs | Keep file-level interpretation explicit; distinguish source-derived settings from log output |
+| Critical | Only 23 of 605 source records have executed property results | Task 3 result CSV, coverage manifest, archive, sources, and logs | Addressed: keep executed cases in the official-schema result file and preserve untested files separately |
 | Critical | Existing Task 3 generator can mark static test definitions `Passed` without executing them and can overwrite the result CSV | `generate_task3_report.py` | Keep disabled and do not use as execution evidence |
 | High | Task 4 race reproduction is backed by a passing scheduler test and committed log, but the log does not print the seed/schedule count or preserve a generated counterexample | Task 4 README/patch/log | Describe as a bounded reproduction, not a fix or exhaustive race search |
 | High | Candidate Race CSV includes test and generated directories and 3,854 matches | `race-candidates.csv` | Production-source filtering and manual prioritization required |
@@ -70,7 +71,9 @@ policy, not divided by every byte or all files in a repository.
 - Task 3 sources configure fast-check seed `6710` and 100 runs per property.
   Logs corroborate passing test totals, while generated-case totals are
   source-derived. The 23 passing CSV entries now match the executed test names, and
-  console logs are retained under `task3/execution-logs/`.
+  console logs are retained under `task3/execution-logs/`. The official result
+  CSV contains only `Passed`/`Failed`; 582 untested files are in the coverage
+  manifest and the prior combined CSV is archived.
 - The legacy Task 3 generator is disabled because it marked static test
   definitions `Passed` without running them and would overwrite the result
   CSV.

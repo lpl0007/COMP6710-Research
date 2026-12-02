@@ -88,14 +88,17 @@ and those suites were not rerun in the deadline verification.
 
 ## Task 3 results
 
-The official Task 3 CSV has 605 data rows: 23 `Passed` property entries and
-582 `NOT_TESTED` source files. The 23 properties cover 18 distinct
+The official [Task 3 results CSV](../task3/task3-results.csv) has 23 `Passed`
+property entries and uses only the assignment's allowed `Passed` or `Failed`
+status values. The separate [coverage manifest](../task3/task3-coverage.csv)
+lists 582 untested source files; together, the result and coverage files
+account for the 605 records in the archived
+[combined CSV](../task3/task3-results-archive.csv). The 23 properties cover 18 distinct
 functions. The committed sources configure 100 runs per property, so the
 2,300-case total is derived from those settings and the 23 passing properties,
 not directly printed by the logs. All 23 properties passed in the documented
-runs. The assignment specifies `Passed` or `Failed` for the CSV `Status`;
-`NOT_TESTED` is an additional value retained to distinguish uncovered files
-without calling them failures. The SQL Formatter
+runs. Untested files remain explicitly outside the completed experiment and
+are not mislabeled as failures. The SQL Formatter
 focused test run reported 94.54% statements, 85.29% branches, 96.15%
 functions, and 94.11% lines across the source files included in that
 selected run; this is not repository-wide coverage. No counterexample was
@@ -103,8 +106,8 @@ produced by the final successful Task 3 runs.
 
 The CSV's `Passed` rows now match the executed test titles. The former
 static report generator was disabled because it marked hard-coded entries
-`Passed` without executing tests. The 582 `NOT_TESTED` entries remain
-explicitly outside the completed experiment.
+`Passed` without executing tests. The 582 entries in the separate coverage manifest remain explicitly outside
+the completed experiment.
 
 ## Task 4 results
 

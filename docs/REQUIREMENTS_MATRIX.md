@@ -10,9 +10,9 @@ must be run from Windows PowerShell.
 | Task 2 dataset | local Windows dataset | Available locally; not accessible in Codespaces | Local discovery and integrity scripts were not run in this audit | Run only the required local, read-only check; do not download again |
 | Task 2 >=5% TypeScript | Historical Task2 CSV | Complete historically; not independently rerun | Original archive absent | Reconcile with recomputed inventory |
 | Task 2 RUNNABLE.md | RUNNABLE.md | Candidate names match all 273 CSV candidates | Earlier full-suite claims lack committed raw logs; 273 are not verified executions | Candidate-set comparison |
-| Task 3 official CSV schema | task3/task3-results.csv | Header matches the required columns | `NOT_TESTED` is outside the specified `Passed`/`Failed` status values; 582 files remain untested | CSV validator |
+| Task 3 official CSV schema | task3/task3-results.csv | Header and `Status` values match the required format | 582 files remain untested and are listed separately | CSV validator and coverage manifest |
 | Task 3 fast-check programs | committed test source snapshots | Complete for selected properties | Only three selected repositories and 18 functions are covered | Seeded test run and retained console logs |
-| Task 3 target functions in each TS file | function inventory + NOT_TESTED rows | Partially complete | Function-by-function coverage | Compare inventory to Pass/NOT_TESTED |
+| Task 3 target functions in each TS file | function inventory + task3-coverage.csv | Partially complete | 582 files have no executed property test | Compare inventory to results and coverage manifest |
 | Task 3 requirements.txt | task3/requirements.txt | Present; versions described | Nested lockfiles are external; fresh installation was not tested | Existing focused runs |
 | Task 3 README instructions | task3/README.md | Complete | No full dataset sweep | Seeded commands and execution evidence |
 | Task 4 official CSV schema | task4/race-results.csv | Complete | Six paths were not confirmed as race-free | CSV validator |

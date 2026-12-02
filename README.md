@@ -43,16 +43,21 @@ console logs are documented in
 
 ## Task 3: Property-based testing
 
-The Task 3 CSV contains 605 data rows: 23 passing property-test entries and
-582 entries marked `NOT_TESTED`. The tests exercised 18 distinct functions
-with seed 6710 and 100 runs per property configured in the committed test
-sources. The 2,300-case total is derived from 23 passing properties times
-100 configured runs; the runner logs do not print the seed or generated-case
-total. These are focused experiments, not complete function-level testing of
-every TypeScript file. `NOT_TESTED` is an extra status beyond the assignment's
-`Passed`/`Failed` values, retained to identify uncovered files without
-mislabeling them as failures. See [the report](docs/RESEARCH_REPORT.md) for
-methodology and limitations.
+The official [Task 3 results CSV](task3/task3-results.csv) contains 23
+executed property-test rows, all `Passed`. A separate
+[coverage manifest](task3/task3-coverage.csv) records 582 source files as
+`NOT_TESTED`; together, the files account for the original 605 records. This
+keeps the result CSV within the assignment's `Passed`/`Failed` status values
+without presenting untested work as completed. The prior combined CSV is
+preserved as an explicitly labeled
+[archive](task3/task3-results-archive.csv).
+
+The 23 properties exercised 18 distinct functions. The committed test sources
+configure seed 6710 and 100 runs per property; the 2,300-case total is derived
+from those settings and passing test counts, not printed by runner logs. These
+are focused experiments, not complete function-level testing of every
+TypeScript file. See [the report](docs/RESEARCH_REPORT.md) for methodology and
+limitations.
 
 ## Task 4: Race-condition analysis
 
