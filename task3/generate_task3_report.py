@@ -37,6 +37,16 @@ TESTED = {
         'src/lexer/lineColFromIndex.ts': [
             ('lineColFromIndex reports the correct line and column at each line start', 'lineColFromIndex', 'string[], line index', '100 generated line arrays; line and column verified at each line start'),
         ],
+        'src/expandPhrases.ts': [
+            ('expanded phrases contain no leading, trailing, or repeated spaces', 'expandSinglePhrase', 'string', '100 generated phrases; all expanded results have normalized whitespace'),
+            ('optional blocks always include the version without the optional text', 'expandSinglePhrase', 'string', '100 generated phrases; expansion includes the version without optional text'),
+            ('mandatory alternatives include every specified alternative', 'expandSinglePhrase', 'string', '100 generated phrases; all mandatory alternatives are included'),
+        ],
+        'src/expandPhrases.ts': [
+            ('expanded phrases contain no leading, trailing, or repeated spaces', 'expandSinglePhrase', 'string', '100 generated phrases; all expanded results have normalized whitespace'),
+            ('optional blocks always include the version without the optional text', 'expandSinglePhrase', 'string', '100 generated phrases; expansion includes the version without optional text'),
+            ('mandatory alternatives include every specified alternative', 'expandSinglePhrase', 'string', '100 generated phrases; all mandatory alternatives are included'),
+        ],
     },
     'VSCodeVim-Vim': {
         'src/util/util.ts': [

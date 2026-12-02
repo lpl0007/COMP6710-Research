@@ -437,7 +437,9 @@ VSCodeVim-Vim/test/vimscript/searchOffset.test.ts,NOT_TESTED,NOT_IDENTIFIED,NOT_
 sql-formatter-org-sql-formatter/src/FormatOptions.ts,NOT_TESTED,NOT_IDENTIFIED,NOT_TESTED,NA,NA,NA,NOT_RUN,NA
 sql-formatter-org-sql-formatter/src/allDialects.ts,NOT_TESTED,NOT_IDENTIFIED,NOT_TESTED,NA,NA,NA,NOT_RUN,NA
 sql-formatter-org-sql-formatter/src/dialect.ts,NOT_TESTED,NOT_IDENTIFIED,NOT_TESTED,NA,NA,NA,NOT_RUN,NA
-sql-formatter-org-sql-formatter/src/expandPhrases.ts,NOT_TESTED,NOT_IDENTIFIED,NOT_TESTED,NA,NA,NA,NOT_RUN,NA
+sql-formatter-org-sql-formatter/src/expandPhrases.ts,"expanded phrases contain no leading, trailing, or repeated spaces",expandSinglePhrase,Passed,Property invariant described by test case,100 generated phrases; all expanded results have normalized whitespace,NA,NA,string
+sql-formatter-org-sql-formatter/src/expandPhrases.ts,optional blocks always include the version without the optional text,expandSinglePhrase,Passed,Property invariant described by test case,100 generated phrases; expansion includes the version without optional text,NA,NA,string
+sql-formatter-org-sql-formatter/src/expandPhrases.ts,mandatory alternatives include every specified alternative,expandSinglePhrase,Passed,Property invariant described by test case,100 generated phrases; all mandatory alternatives are included,NA,NA,string
 sql-formatter-org-sql-formatter/src/formatter/ExpressionFormatter.ts,NOT_TESTED,NOT_IDENTIFIED,NOT_TESTED,NA,NA,NA,NOT_RUN,NA
 sql-formatter-org-sql-formatter/src/formatter/Formatter.ts,NOT_TESTED,NOT_IDENTIFIED,NOT_TESTED,NA,NA,NA,NOT_RUN,NA
 sql-formatter-org-sql-formatter/src/formatter/Indentation.ts,NOT_TESTED,NOT_IDENTIFIED,NOT_TESTED,NA,NA,NA,NOT_RUN,NA
@@ -597,6 +599,7 @@ sql-formatter-org-sql-formatter/test/unit/Layout.test.ts,NOT_TESTED,NOT_IDENTIFI
 sql-formatter-org-sql-formatter/test/unit/NestedComment.test.ts,NOT_TESTED,NOT_IDENTIFIED,NOT_TESTED,NA,NA,NA,NOT_RUN,NA
 sql-formatter-org-sql-formatter/test/unit/Parser.test.ts,NOT_TESTED,NOT_IDENTIFIED,NOT_TESTED,NA,NA,NA,NOT_RUN,NA
 sql-formatter-org-sql-formatter/test/unit/Tokenizer.test.ts,NOT_TESTED,NOT_IDENTIFIED,NOT_TESTED,NA,NA,NA,NOT_RUN,NA
+sql-formatter-org-sql-formatter/test/unit/expandPhrases.property.test.ts,NOT_TESTED,NOT_IDENTIFIED,NOT_TESTED,NA,NA,NA,NOT_RUN,NA
 sql-formatter-org-sql-formatter/test/unit/expandPhrases.test.ts,NOT_TESTED,NOT_IDENTIFIED,NOT_TESTED,NA,NA,NA,NOT_RUN,NA
 sql-formatter-org-sql-formatter/test/unit/regexAndPosition.property.test.ts,NOT_TESTED,NOT_IDENTIFIED,NOT_TESTED,NA,NA,NA,NOT_RUN,NA
 sql-formatter-org-sql-formatter/test/unit/tabularStyle.test.ts,NOT_TESTED,NOT_IDENTIFIED,NOT_TESTED,NA,NA,NA,NOT_RUN,NA

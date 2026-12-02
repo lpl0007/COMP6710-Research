@@ -1,0 +1,52 @@
+diff --git a/test/unit/expandPhrases.property.test.ts b/test/unit/expandPhrases.property.test.ts
+new file mode 100644
+index 00000000..dbbae503
+--- /dev/null
++++ b/test/unit/expandPhrases.property.test.ts
+@@ -0,0 +1,46 @@
++import * as fc from 'fast-check';
++import { expandSinglePhrase } from '../../src/expandPhrases.js';
++
++describe('Property-based expandPhrases tests', () => {
++  const word = fc.constantFrom('SELECT', 'TABLE', 'CREATE', 'WHERE', 'FROM');
++
++  it('expanded phrases contain no leading, trailing, or repeated spaces', () => {
++    fc.assert(
++      fc.property(word, word, word, (first, second, optional) => {
++        const phrase = `${first} [${optional}] ${second}`;
++        const results = expandSinglePhrase(phrase);
++
++        for (const result of results) {
++          expect(result).toBe(result.trim());
++          expect(result).not.toMatch(/ {2,}/);
++        }
++      }),
++      { numRuns: 100 }
++    );
++  });
++
++  it('optional blocks always include the version without the optional text', () => {
++    fc.assert(
++      fc.property(word, word, (first, optional) => {
++        const results = expandSinglePhrase(`${first} [${optional}]`);
++        expect(results).toContain(first);
++      }),
++      { numRuns: 100 }
++    );
++  });
++
++  it('mandatory alternatives include every specified alternative', () => {
++    fc.assert(
++      fc.property(word, word, word, (first, alternative1, alternative2) => {
++        const results = expandSinglePhrase(
++          `${first} {${alternative1}|${alternative2}}`
++        );
++
++        expect(results).toContain(`${first} ${alternative1}`);
++        expect(results).toContain(`${first} ${alternative2}`);
++        expect(results).not.toContain(first);
++      }),
++      { numRuns: 100 }
++    );
++  });
++});

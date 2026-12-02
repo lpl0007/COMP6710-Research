@@ -16,11 +16,11 @@ Property-based tests were added to each repository and executed using its existi
 
 The `task3-results.csv` file contains:
 
-- 20 passing property-test entries.
+- 23 passing property-test entries.
 - 582 TypeScript files marked `NOT_TESTED`.
-- 602 total rows (excluding the header).
+- 605 total rows (excluding the header).
 
-The 20 passing entries represent 2,000 generated test cases across 17 functions.
+The 23 passing entries represent 2,300 generated test cases across 18 functions.
 
 `NOT_TESTED` means that a file was identified but was not covered by the completed property tests. It does not indicate a test failure.
 
@@ -32,9 +32,17 @@ The supplementary `function-inventory.csv` records function-like declarations id
 
 The committed `task3-results.csv` is the final Task 3 results file.
 
-The report generator can recreate the CSV, but it requires local copies of the three executed repositories in the `research-repos/` directory at the project root. These repository copies are not included in this submission.
+The report generator requires local copies of the three executed repositories in the `research-repos/` directory at the project root. These repository copies are not included in this submission.
 
-If the required repository copies are available, run the following command from the project root:
+The additional SQL formatter property tests for `expandSinglePhrase` are preserved in `sql-formatter-expandPhrases-property-test.patch`. To reproduce these tests, place a clean checkout of `sql-formatter-org-sql-formatter` in the `research-repos/` directory, then run the following command from that repository's root:
+
+```bash
+git apply ../../task3/sql-formatter-expandPhrases-property-test.patch
+```
+
+Run the repository's test suite afterward to execute the added tests.
+
+When all three repository copies are available, regenerate the CSV by running this command from the main project root:
 
 ```bash
 python3 task3/generate_task3_report.py
