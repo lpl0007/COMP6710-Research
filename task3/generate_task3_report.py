@@ -42,11 +42,6 @@ TESTED = {
             ('optional blocks always include the version without the optional text', 'expandSinglePhrase', 'string', '100 generated phrases; expansion includes the version without optional text'),
             ('mandatory alternatives include every specified alternative', 'expandSinglePhrase', 'string', '100 generated phrases; all mandatory alternatives are included'),
         ],
-        'src/expandPhrases.ts': [
-            ('expanded phrases contain no leading, trailing, or repeated spaces', 'expandSinglePhrase', 'string', '100 generated phrases; all expanded results have normalized whitespace'),
-            ('optional blocks always include the version without the optional text', 'expandSinglePhrase', 'string', '100 generated phrases; expansion includes the version without optional text'),
-            ('mandatory alternatives include every specified alternative', 'expandSinglePhrase', 'string', '100 generated phrases; all mandatory alternatives are included'),
-        ],
     },
     'VSCodeVim-Vim': {
         'src/util/util.ts': [
