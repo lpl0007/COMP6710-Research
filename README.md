@@ -36,7 +36,7 @@ The Task 3 CSV contains 597 file entries: 14 passing property-test cases and 583
 
 ## Task 4: Race-condition analysis
 
-Seven source entries were reviewed and recorded in task4/race-results.csv. No race condition was dynamically confirmed. The review identified potential concurrency concerns for further investigation, but static inspection alone cannot establish that a race exists or prove that the reviewed code is race-free. The fast-check scheduler API was examined, but a scheduler-driven test against the production code was not completed.
+Seven source entries were reviewed and recorded in task4/race-results.csv. One race condition was dynamically reproduced in VSCodeVim-Vim/src/jumps/jumpTracker.ts using a fast-check scheduler test. The defect involves overlapping history navigations incorrectly recording a jump because of a shared suppression flag. The test and reproduction instructions are included in task4/. The production code was not modified. The other reviewed paths did not produce confirmed races; this does not prove they are race-free.
 
 ## Scope and limitations
 
