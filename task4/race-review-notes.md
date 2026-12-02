@@ -5,9 +5,9 @@
 The review was guided by the fast-check race-condition tutorial:
 https://fast-check.dev/docs/tutorials/detect-race-conditions/wrapping-up/
 
-The tutorial demonstrates using fast-check asynchronous scheduling to vary the order in which promises are released. The relevant API is available in the VSCodeVim copy of fast-check@3.23.2: scheduler(), scheduleFunction(), waitAll(), and report().
+The tutorial demonstrates using fast-check asynchronous scheduling to vary the order in which promises are released. The relevant API is available in the VSCodeVim copy of fast-check@3.23.2: scheduler(), scheduleFunction(), and waitAll().
 
-The three Task 2 repositories were screened for asynchronous operations and shared mutable state. Candidate code paths were inspected for state changes surrounding asynchronous operations. The CSV records reviewed paths and uses Found=N where no race was confirmed.
+The three Task 2 repositories were screened for asynchronous operations and shared mutable state. Candidate code paths were inspected for state changes surrounding asynchronous operations. Scheduler-driven testing was used to investigate overlapping operations in VSCodeVim's jump-history implementation.
 
 ## Findings
 
@@ -27,22 +27,34 @@ A search of production src for async, await, Promise, setTimeout, and setInterva
 
 ### VSCodeVim-Vim
 
-Reviewed src/jumps/jumpTracker.ts:
-- _currentJumpNumber is shared mutable state, initialized at line 19.
-- recordJumpBack changes the index at lines 205 and 207.
-- recordJumpForward changes the index at line 228.
-- jumpThroughHistory updates the history index before awaiting performFileJump, around lines 158–184.
-- performFileJump sets isJumpingThroughHistory before awaiting VS Code document or file operations.
-- handleFileJump checks and resets that flag around lines 96–97.
+A confirmed race condition was reproduced in src/jumps/jumpTracker.ts.
 
-Overlapping navigation requests could be worth investigating because shared history state is modified before asynchronous file navigation completes. Existing tests exercise sequential behavior. The test tree did not provide an obvious mock or control point for showTextDocument() or existsAsync(), and no overlapping execution was reproduced against the actual implementation. The CSV therefore records N.
+Relevant production code:
+- Line 28: isJumpingThroughHistory is a single shared boolean.
+- Lines 95–99: handleFileJump checks the flag and resets it to false when a navigation event occurs.
+- Lines 111–118: performFileJump sets the flag to true and awaits the VS Code document-opening operation.
+
+The problem occurs when multiple history navigations overlap. Each navigation sets the same boolean to true. When the first navigation event is handled, it resets the flag to false. A second navigation event can then arrive while another history navigation is still pending. Because the flag is now false, handleFileJump incorrectly records that event as a new jump.
+
+A scheduler-driven test was added to test/jumpTracker.test.ts:
+- Test name: Reproduces overlapping history navigation race
+- Uses fast-check's scheduler() and scheduleFunction().
+- Stubs vscode.window.showTextDocument() to control the completion order.
+- Calls the actual JumpTracker.performFileJump() method for two overlapping history navigations.
+- Verifies that an unexpected jump-history entry is recorded.
+
+The initial failing run produced a counterexample in which the file3 navigation event completed before the file2 event. The first event cleared the shared flag, and the second event was incorrectly recorded. The test was then changed to assert the reproduced behavior, and the isolated test passed after rebuilding the test output.
+
+Verification command:
+
+MOCHA_GREP="Reproduces overlapping history navigation race" xvfb-run -a yarn test
+
+The test build and isolated test both completed successfully. This confirms a reproducible race in the reviewed implementation; it does not mean the production defect has been fixed.
 
 Also reviewed src/util/externalCommand.ts. Its run() method updates previousExternalCommand before awaiting command execution. Overlapping calls could affect later command expansion, but the intended semantics and a concrete incorrect outcome were not established. This remains unconfirmed.
 
 ## Result and limitations
 
-No production race condition was dynamically confirmed in these three repositories during this review. Found=N means that no race was confirmed by the review performed; it does not establish that the code is race-free.
+One race condition was dynamically confirmed in VSCodeVim-Vim/src/jumps/jumpTracker.ts. The other reviewed paths did not produce a confirmed race during this investigation. Found=N means that no race was confirmed by the review performed; it does not establish that the code is race-free.
 
-The fast-check scheduler API was inspected, but a scheduler-driven test against actual production code was not completed. A synthetic model would demonstrate only a possible interleaving in that model, not a defect in the repository, so no synthetic result is reported as a repository finding.
-
-The review was limited to the three selected repositories and the source paths and search patterns described above. A stronger follow-up would introduce controlled dependencies or stubs around asynchronous editor and file-system operations, then use fc.scheduler() to explore overlapping calls and assert the expected history index and navigation state.
+The review was limited to the three selected repositories and the source paths and search patterns described above. The scheduler test demonstrates an incorrect interleaving in the actual JumpTracker implementation using controlled asynchronous document-opening behavior. The production implementation was not modified as part of this investigation.

@@ -6,8 +6,8 @@ This task investigates potential race-condition vulnerabilities in the
 TypeScript repositories selected during Task 2.
 
 The analysis uses the fast-check scheduler tutorial as methodological
-guidance. The scheduler can control the ordering of asynchronous
-operations, helping expose unexpected interleavings.
+guidance. The scheduler controls the ordering of asynchronous operations,
+helping expose unexpected interleavings.
 
 ## Automated Candidate Scanner
 
@@ -34,16 +34,33 @@ that a race condition exists.
 ## Manual Review and Results
 
 The selected source files were reviewed for shared mutable state and
-asynchronous operations. Potential concurrency concerns were documented
-in `race-review-notes.md`.
+asynchronous operations. Potential concurrency concerns and test evidence
+are documented in `race-review-notes.md`.
 
 The results are recorded in `race-results.csv` using the required columns:
 
 `FilePath,Found,Location,ObservedConsequence`
 
-No race condition was dynamically confirmed during this investigation.
-The static review and candidate scanner cannot prove that the code is
-free of race conditions.
+One race condition was dynamically reproduced in
+`VSCodeVim-Vim/src/jumps/jumpTracker.ts`.
+
+The defect involves the shared `isJumpingThroughHistory` boolean. When
+multiple history navigations overlap, one navigation event can reset the
+flag while another navigation is still pending. The later event can then
+be incorrectly recorded as a new jump.
+
+A scheduler-driven test was added to
+`VSCodeVim-Vim/test/jumpTracker.test.ts` using fast-check 3.23.2. It
+controls the completion order of document-opening operations and invokes
+the actual JumpTracker navigation method.
+
+To run the focused test from the VSCodeVim-Vim repository directory:
+
+    yarn build-test
+    MOCHA_GREP="Reproduces overlapping history navigation race" xvfb-run -a yarn test
+
+The test verifies that the unexpected history entry is reproduced. The
+production code was not modified to fix the defect.
 
 ## Limitations
 
@@ -51,7 +68,11 @@ The scanner uses pattern matching rather than control-flow or data-flow
 analysis. It may identify harmless asynchronous operations and may miss
 concurrency issues that do not match its patterns.
 
-Although the fast-check scheduler API was examined, a scheduler-driven
-test against the selected production code was not completed. Therefore,
-the results should be interpreted as preliminary analysis rather than
-proof of the presence or absence of race-condition vulnerabilities.
+The manual review covered selected source paths in three repositories,
+not every possible execution path. A result of `Found=N` means that no
+race was confirmed in the reviewed path; it does not prove that the path
+or repository is free of race conditions.
+
+The scheduler test demonstrates a reproducible interleaving in the
+reviewed JumpTracker implementation. It does not establish the prevalence
+or impact of the issue in all real-world usage scenarios.

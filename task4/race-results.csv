@@ -4,5 +4,5 @@ Chakroun-Anas-turbo-console-log/src/commands/deleteAllLogMessages.ts,N,NA,NA
 Chakroun-Anas-turbo-console-log/src/commands/uncommentAllLogMessages.ts,N,NA,NA
 Chakroun-Anas-turbo-console-log/src/commands/correctAllLogMessages.ts,N,NA,NA
 sql-formatter-org-sql-formatter/src/,N,NA,NA
-VSCodeVim-Vim/src/jumps/jumpTracker.ts,N,NA,NA
+VSCodeVim-Vim/src/jumps/jumpTracker.ts,Y,"28, 95-99, 111-118",Overlapping history navigations can cause one navigation event to clear the shared suppression flag while another is pending; the later event is incorrectly recorded as a new jump.
 VSCodeVim-Vim/src/util/externalCommand.ts,N,NA,NA
