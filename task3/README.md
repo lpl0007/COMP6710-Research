@@ -18,9 +18,9 @@ The `task3-results.csv` file contains:
 
 - 23 passing property-test entries.
 - 582 TypeScript files marked `NOT_TESTED`.
-- 605 total rows (excluding the header).
+- 605 total data rows (excluding the header).
 
-The 23 passing entries represent 2,300 generated test cases across 18 functions.
+The 23 passing entries represent 2,300 generated test cases across 18 distinct functions, with 100 generated cases per property.
 
 `NOT_TESTED` means that a file was identified but was not covered by the completed property tests. It does not indicate a test failure.
 
@@ -28,21 +28,28 @@ The 23 passing entries represent 2,300 generated test cases across 18 functions.
 
 The supplementary `function-inventory.csv` records function-like declarations identified through TypeScript AST analysis across the three executed repositories. It contains 4,394 declarations across 483 TypeScript files, including functions, arrow functions, methods, constructors, and accessors. The inventory documents the analysis scope; it does not mean every listed function received a property-based test.
 
-## Usage
+## Reproducing Property-Test Sources
 
-The committed `task3-results.csv` is the final Task 3 results file.
+All six added property-test source files are preserved in this submission:
 
-The report generator requires local copies of the three executed repositories in the `research-repos/` directory at the project root. These repository copies are not included in this submission.
+- Five standalone test files are in [`test-sources/`](test-sources/README.md).
+- The additional SQL formatter `expandPhrases` test is preserved in `sql-formatter-expandPhrases-property-test.patch`.
 
-The additional SQL formatter property tests for `expandSinglePhrase` are preserved in `sql-formatter-expandPhrases-property-test.patch`. To reproduce these tests, place a clean checkout of `sql-formatter-org-sql-formatter` in the `research-repos/` directory, then run the following command from that repository's root:
+The `test-sources/README.md` file documents the original repository paths and commands for restoring the five standalone test files.
+
+To apply the additional SQL formatter patch, run this command from the root of a matching `sql-formatter-org-sql-formatter` checkout:
 
 ```bash
 git apply ../../task3/sql-formatter-expandPhrases-property-test.patch
 ```
 
-Run the repository's test suite afterward to execute the added tests.
+The three repository checkouts and their dependencies must be obtained separately; they are not included in this submission.
 
-When all three repository copies are available, regenerate the CSV by running this command from the main project root:
+## Usage
+
+The committed `task3-results.csv` is the final Task 3 results file.
+
+The report generator requires local copies of all three executed repositories in the `research-repos/` directory at the project root. When those copies are available, run the following command from the main project root:
 
 ```bash
 python3 task3/generate_task3_report.py
