@@ -1,2 +1,4 @@
-# No third-party Python dependencies required.
-# The report generator uses the Python standard library.
+# Python-side CSV tooling uses only the standard library.
+# Property tests require fast-check from the selected repositories' lockfiles:
+# Turbo Console Log 2.25.0, SQL Formatter 2.25.0, VSCodeVim 3.23.2.
+# See README.md and EXECUTION_EVIDENCE.md for setup and execution commands.

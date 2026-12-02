@@ -1,1 +1,4 @@
-# No third-party dependencies required; the scanner uses Python's standard library.
+# Python-side scanning uses only the standard library.
+# The scheduler test uses fast-check 3.23.2 and sinon from the VSCodeVim
+# checkout's lockfile, plus its VS Code extension test host.
+# See README.md and EXECUTION_EVIDENCE.md for setup and execution commands.

@@ -1,0 +1,23 @@
+{
+  "name": "comp6710-research",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Reproducibility infrastructure for COMP 6710 Tasks 2-4",
+  "scripts": {
+    "task2:inventory": "python3 scripts/inventory_repositories.py",
+    "task2:execute": "python3 scripts/execute_repositories.py",
+    "task3": "python3 task3/generate_task3_report.py",
+    "task4": "python3 task4/analyze_race_candidates.py",
+    "validate": "python3 scripts/validate_csv.py",
+    "pipeline": "npm run task2:inventory && npm run validate",
+    "test": "npm run validate"
+  },
+  "engines": {
+    "node": ">=20",
+    "npm": ">=10"
+  },
+  "devDependencies": {
+    "fast-check": "3.23.2",
+    "typescript": "5.7.3"
+  }
+}

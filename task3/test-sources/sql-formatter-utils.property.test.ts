@@ -8,6 +8,8 @@ import {
   isMultiline,
 } from '../../src/utils.js';
 
+fc.configureGlobal({ seed: 6710, numRuns: 100 });
+
 describe('Property-based utility tests', () => {
   it('dedupe returns only unique strings', () => {
     fc.assert(

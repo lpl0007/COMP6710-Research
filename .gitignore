@@ -1,1 +1,13 @@
 research-repos/
+dataset/*
+!dataset/README.md
+dataset/dataset-manifest.csv
+logs/
+node_modules/
+*.zip
+*.tar
+*.tar.gz
+.env
+.env.*
+*.pem
+*.key

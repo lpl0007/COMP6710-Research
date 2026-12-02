@@ -2,6 +2,8 @@ import * as assert from 'assert';
 import * as fc from 'fast-check';
 import { clamp, isHighSurrogate, isLowSurrogate } from '../../src/util/util';
 
+fc.configureGlobal({ seed: 6710, numRuns: 100 });
+
 suite('fast-check utility properties', () => {
   test('clamp always returns a value within the bounds', () => {
     fc.assert(

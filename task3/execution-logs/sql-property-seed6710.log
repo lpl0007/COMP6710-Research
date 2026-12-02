@@ -1,0 +1,23 @@
+yarn run v1.22.22
+$ /workspaces/COMP6710-Research/research-repos/sql-formatter-org-sql-formatter/node_modules/.bin/jest test/unit/regexAndPosition.property.test.ts test/unit/utils.property.test.ts test/unit/expandPhrases.property.test.ts --runInBand
+PASS test/unit/expandPhrases.property.test.ts (9.798 s)
+PASS test/unit/regexAndPosition.property.test.ts
+PASS test/unit/utils.property.test.ts
+----------------------|---------|----------|---------|---------|-------------------
+File                  | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+----------------------|---------|----------|---------|---------|-------------------
+All files             |   94.54 |    85.29 |   96.15 |   94.11 |                   
+ src                  |   93.33 |    86.66 |   94.73 |   93.15 |                   
+  expandPhrases.ts    |   91.42 |    85.71 |    90.9 |    92.3 | 59,65,69-72,124   
+  utils.ts            |     100 |      100 |     100 |     100 |                   
+ src/lexer            |     100 |       75 |     100 |     100 |                   
+  lineColFromIndex.ts |     100 |      100 |     100 |     100 |                   
+  regexUtil.ts        |     100 |       75 |     100 |     100 | 14                
+----------------------|---------|----------|---------|---------|-------------------
+
+Test Suites: 3 passed, 3 total
+Tests:       15 passed, 15 total
+Snapshots:   0 total
+Time:        12.385 s
+Ran all test suites matching /test\/unit\/regexAndPosition.property.test.ts|test\/unit\/utils.property.test.ts|test\/unit\/expandPhrases.property.test.ts/i.
+Done in 17.48s.

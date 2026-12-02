@@ -5,6 +5,8 @@ import { TextDocument } from 'vscode';
 import { closingElementLine } from '../../../debug-message/js/JSDebugMessageLine/helpers/closingElementLine';
 import { BracketType } from '../../../entities/extension/bracketType';
 
+fc.configureGlobal({ seed: 6710, numRuns: 100 });
+
 describe('Property-based closing element line', () => {
   it('finds the line where generated curly braces balance', () => {
     fc.assert(

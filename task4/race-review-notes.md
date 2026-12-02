@@ -58,3 +58,18 @@ Also reviewed src/util/externalCommand.ts. Its run() method updates previousExte
 One race condition was dynamically confirmed in VSCodeVim-Vim/src/jumps/jumpTracker.ts. The other reviewed paths did not produce a confirmed race during this investigation. Found=N means that no race was confirmed by the review performed; it does not establish that the code is race-free.
 
 The review was limited to the three selected repositories and the source paths and search patterns described above. The scheduler test demonstrates an incorrect interleaving in the actual JumpTracker implementation using controlled asynchronous document-opening behavior. The production implementation was not modified as part of this investigation.
+
+## Deadline verification
+
+On 2026-12-02 UTC, the test was rebuilt and rerun with fast-check 3.23.2,
+seed `6710`, and 100 generated scheduler cases. The focused VS Code extension
+host run passed the race reproduction and four utility properties. The test
+passed because its assertion expects the unexpected history entry; it is
+dynamic evidence of the bug, not a fix. The final run produced no new failing
+counterexample. See [`EXECUTION_EVIDENCE.md`](EXECUTION_EVIDENCE.md) for the
+command and retained output.
+
+The earlier exploration notes above mention an initial failing run and
+counterexample. Its raw output was not retained with this submission; that
+historical observation is separate from the reproducible seeded run recorded
+here.

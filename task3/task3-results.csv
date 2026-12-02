@@ -328,7 +328,7 @@ VSCodeVim-Vim/src/util/specialKeys.ts,NOT_TESTED,NOT_IDENTIFIED,NOT_TESTED,NA,NA
 VSCodeVim-Vim/src/util/statusBarTextUtils.ts,NOT_TESTED,NOT_IDENTIFIED,NOT_TESTED,NA,NA,NA,NOT_RUN,NA
 VSCodeVim-Vim/src/util/util.ts,clamp always returns a value within the bounds,clamp,Passed,Property invariant described by test case,100 generated integer triples; result within normalized bounds,NA,NA,"num, a, b"
 VSCodeVim-Vim/src/util/util.ts,clamp is idempotent,clamp,Passed,Property invariant described by test case,100 generated integer triples; clamping twice equals once,NA,NA,"num, a, b"
-VSCodeVim-Vim/src/util/util.ts,isHighSurrogate matches the UTF-16 high-surrogate range,isHighSurrogate,Passed,Property invariant described by test case,100 generated code points; result matches D800-D BFF range,NA,NA,code
+VSCodeVim-Vim/src/util/util.ts,isHighSurrogate matches the UTF-16 high-surrogate range,isHighSurrogate,Passed,Property invariant described by test case,100 generated code points; result matches D800-DBFF range,NA,NA,code
 VSCodeVim-Vim/src/util/util.ts,isLowSurrogate matches the UTF-16 low-surrogate range,isLowSurrogate,Passed,Property invariant described by test case,100 generated code points; result matches DC00-DFFF range,NA,NA,code
 VSCodeVim-Vim/src/util/vscodeContext.ts,NOT_TESTED,NOT_IDENTIFIED,NOT_TESTED,NA,NA,NA,NOT_RUN,NA
 VSCodeVim-Vim/src/vimscript/exCommand.ts,NOT_TESTED,NOT_IDENTIFIED,NOT_TESTED,NA,NA,NA,NOT_RUN,NA
@@ -509,12 +509,12 @@ sql-formatter-org-sql-formatter/src/lexer/Tokenizer.ts,NOT_TESTED,NOT_IDENTIFIED
 sql-formatter-org-sql-formatter/src/lexer/TokenizerEngine.ts,NOT_TESTED,NOT_IDENTIFIED,NOT_TESTED,NA,NA,NA,NOT_RUN,NA
 sql-formatter-org-sql-formatter/src/lexer/TokenizerOptions.ts,NOT_TESTED,NOT_IDENTIFIED,NOT_TESTED,NA,NA,NA,NOT_RUN,NA
 sql-formatter-org-sql-formatter/src/lexer/disambiguateTokens.ts,NOT_TESTED,NOT_IDENTIFIED,NOT_TESTED,NA,NA,NA,NOT_RUN,NA
-sql-formatter-org-sql-formatter/src/lexer/lineColFromIndex.ts,lineColFromIndex reports the correct line and column at each line start,lineColFromIndex,Passed,Property invariant described by test case,100 generated line arrays; line and column verified at each line start,NA,NA,"string[], line index"
+sql-formatter-org-sql-formatter/src/lexer/lineColFromIndex.ts,lineColFromIndex reports the correct line and column,lineColFromIndex,Passed,Property invariant described by test case,100 generated line arrays; line and column verified at each line start,NA,NA,"string[], line index"
 sql-formatter-org-sql-formatter/src/lexer/regexFactory.ts,NOT_TESTED,NOT_IDENTIFIED,NOT_TESTED,NA,NA,NA,NOT_RUN,NA
-sql-formatter-org-sql-formatter/src/lexer/regexUtil.ts,escapeRegExp produces a regex that matches the original string literally,escapeRegExp,Passed,Property invariant described by test case,100 generated strings; escaped regex matches the original exactly,NA,NA,string
-sql-formatter-org-sql-formatter/src/lexer/regexUtil.ts,toCaseInsensitivePattern matches uppercase and lowercase ASCII input,toCaseInsensitivePattern,Passed,Property invariant described by test case,100 generated alphabetic strings; both cases match,NA,NA,string
-sql-formatter-org-sql-formatter/src/lexer/regexUtil.ts,withDashes matches one or more dash-separated pattern copies,withDashes,Passed,Property invariant described by test case,100 generated arrays; repeated pattern segments match,NA,NA,string
-sql-formatter-org-sql-formatter/src/lexer/regexUtil.ts,prefixesPattern respects required and optional prefixes,prefixesPattern,Passed,Property invariant described by test case,100 generated prefix arrays; required and optional behavior verified,NA,NA,string[]
+sql-formatter-org-sql-formatter/src/lexer/regexUtil.ts,escapeRegExp creates a pattern that matches the original string literally,escapeRegExp,Passed,Property invariant described by test case,100 generated strings; escaped regex matches the original exactly,NA,NA,string
+sql-formatter-org-sql-formatter/src/lexer/regexUtil.ts,toCaseInsensitivePattern matches lowercase and uppercase ASCII letters,toCaseInsensitivePattern,Passed,Property invariant described by test case,100 generated alphabetic strings; both cases match,NA,NA,string
+sql-formatter-org-sql-formatter/src/lexer/regexUtil.ts,withDashes matches one or more dash-separated copies of a pattern,withDashes,Passed,Property invariant described by test case,100 generated arrays; repeated pattern segments match,NA,NA,string
+sql-formatter-org-sql-formatter/src/lexer/regexUtil.ts,prefixesPattern respects whether a prefix is required,prefixesPattern,Passed,Property invariant described by test case,100 generated prefix arrays; required and optional behavior verified,NA,NA,string[]
 sql-formatter-org-sql-formatter/src/lexer/regexUtil.ts,patternToRegex matches the supplied pattern at the current position,patternToRegex,Passed,Property invariant described by test case,100 generated strings; regex matches escaped input,NA,NA,string
 sql-formatter-org-sql-formatter/src/lexer/token.ts,NOT_TESTED,NOT_IDENTIFIED,NOT_TESTED,NA,NA,NA,NOT_RUN,NA
 sql-formatter-org-sql-formatter/src/parser/LexerAdapter.ts,NOT_TESTED,NOT_IDENTIFIED,NOT_TESTED,NA,NA,NA,NOT_RUN,NA

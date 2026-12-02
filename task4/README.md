@@ -54,6 +54,12 @@ A scheduler-driven test was added to
 controls the completion order of document-opening operations and invokes
 the actual JumpTracker navigation method.
 
+The test uses seed `6710` and 100 scheduler runs. The successful focused run
+and its retained console output are documented in
+[`EXECUTION_EVIDENCE.md`](EXECUTION_EVIDENCE.md). A passing test means the
+test reproduced the unexpected history entry asserted by the test; it does
+not mean the production defect was fixed.
+
 To run the focused test from the VSCodeVim-Vim repository directory:
 
     yarn build-test
@@ -74,8 +80,10 @@ race was confirmed in the reviewed path; it does not prove that the path
 or repository is free of race conditions.
 
 The scheduler test demonstrates a reproducible interleaving in the
-reviewed JumpTracker implementation. It does not establish the prevalence
-or impact of the issue in all real-world usage scenarios.
+reviewed JumpTracker implementation. The final seeded run did not produce
+a new failing counterexample because the test is written to assert the
+observed defect. It does not establish the prevalence or impact of the
+issue in all real-world usage scenarios.
 
 ## Scheduler Test Source
 

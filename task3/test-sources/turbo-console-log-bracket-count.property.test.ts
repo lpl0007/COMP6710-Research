@@ -4,6 +4,8 @@ import * as fc from 'fast-check';
 import { locOpenedClosedElementOccurrences } from '../../../debug-message/js/JSDebugMessageLine/helpers/locOpenedClosedElementOccurrences';
 import { BracketType } from '../../../entities/extension/bracketType';
 
+fc.configureGlobal({ seed: 6710, numRuns: 100 });
+
 describe('Property-based bracket counting', () => {
   it('counts parentheses correctly for generated strings', () => {
     fc.assert(

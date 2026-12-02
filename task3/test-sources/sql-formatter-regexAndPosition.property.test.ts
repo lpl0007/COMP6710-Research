@@ -8,6 +8,8 @@ import {
   patternToRegex,
 } from '../../src/lexer/regexUtil.js';
 
+fc.configureGlobal({ seed: 6710, numRuns: 100 });
+
 describe('Property-based regex and position tests', () => {
   it('escapeRegExp creates a pattern that matches the original string literally', () => {
     fc.assert(

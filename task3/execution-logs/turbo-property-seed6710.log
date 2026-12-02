@@ -1,0 +1,17 @@
+yarn run v1.22.22
+warning turbo-console-log@2.11.5: The engine "vscode" appears to be invalid.
+$ /workspaces/COMP6710-Research/research-repos/Chakroun-Anas-turbo-console-log/node_modules/.bin/mocha --require ts-node/register 'src/test/unit/property/*.property.test.ts'
+
+
+  Property-based bracket counting
+    ✓ counts parentheses correctly for generated strings
+    ✓ counts curly braces correctly for generated strings
+
+  Property-based closing element line
+    ✓ finds the line where generated curly braces balance
+    ✓ stops at the last line when braces never balance
+
+
+  4 passing (131ms)
+
+Done in 6.43s.

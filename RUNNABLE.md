@@ -1,6 +1,11 @@
 # Runnable Repositories
 
-## Verified executions
+> The full-suite test counts below are historical project evidence. Their
+> original raw logs are not retained here and those full suites were not rerun
+> during the deadline verification. The current focused property-test runs are
+> recorded separately in `task3/EXECUTION_EVIDENCE.md`.
+
+## Previously recorded full-suite executions
 
 The following three repositories were installed and successfully tested in GitHub Codespaces:
 
