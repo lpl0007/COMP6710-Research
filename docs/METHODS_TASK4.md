@@ -18,9 +18,11 @@ Candidates are prioritized by:
 
 ## Scheduler reproduction
 
-The existing VSCodeVim reproduction patches `showTextDocument` and schedules
-completion of two overlapping calls. Scheduler-driven testing explores controlled
-promise release order rather than Wall-clock timing alone.
+The committed VSCodeVim reproduction patches `showTextDocument` and schedules
+completion of two overlapping calls. It invokes the production
+`JumpTracker.performFileJump` method and checks for the unexpected history
+entry after the shared suppression flag is cleared. Scheduler-driven testing
+explores controlled promise release order rather than wall-clock timing alone.
 
 Every dynamic reproduction must save:
 
@@ -33,7 +35,14 @@ Every dynamic reproduction must save:
 
 ## Current evidence status
 
-One production-code race is documented for `jumpTracker.ts`, but its patch is not
-accompanied by a saved seed or output log in the repository. It is therefore
-retained as a reported reproduction claim requiring final log capture. The other
-six entries are unconfirmed results, not proofs of race freedom.
+The committed test patch targets VSCodeVim/Vim commit
+`2805fb4dc454f83fa085232212e3b8697c25dbb9`. The committed log records the race
+test passing. Seed `6710` and 100 scheduler runs are configured in the test
+source, not printed in the log. The passing assertion expects the unexpected
+history entry, so it is evidence of reproducing the defect, not evidence of a
+fix. No new failing counterexample was emitted in the successful run; an
+earlier counterexample mentioned in notes has no retained raw log.
+
+The other six CSV entries are paths where this investigation did not confirm
+a race. They are not proofs of race freedom. The manual review and dynamic
+test cover a limited set of paths in three repositories.

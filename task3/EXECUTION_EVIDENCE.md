@@ -22,14 +22,21 @@ Run each command from the project root. Exit status was 0 for each command.
 
 | Repository | Command | Result |
 |---|---|---|
-| Turbo Console Log | `cd research-repos/Chakroun-Anas-turbo-console-log && yarn mocha --require ts-node/register 'src/test/unit/property/*.property.test.ts'` | 4 property tests passed; 400 generated cases; 131 ms reported by Mocha. |
-| SQL Formatter | `cd research-repos/sql-formatter-org-sql-formatter && yarn jest test/unit/regexAndPosition.property.test.ts test/unit/utils.property.test.ts test/unit/expandPhrases.property.test.ts --runInBand` | 3 suites and 15 property tests passed; 1,500 generated cases; 12.385 s reported by Jest. Selected-test coverage output: 94.54% statements, 85.29% branches, 96.15% functions, and 94.11% lines across the included source files. This is not whole-repository coverage. |
-| VSCodeVim | `cd research-repos/VSCodeVim-Vim && yarn build-test && MOCHA_GREP='fast-check utility properties|Reproduces overlapping history navigation race' xvfb-run -a yarn test` | Test build succeeded; 5 selected tests passed, including 4 properties (400 generated cases) and the race scheduler property (100 generated schedules). VS Code 1.148.0 was already installed. |
+| Turbo Console Log | `cd research-repos/Chakroun-Anas-turbo-console-log && yarn mocha --require ts-node/register 'src/test/unit/property/*.property.test.ts'` | 4 property tests passed; 400 generated cases (derived from 4 tests × 100 source-configured runs); 131 ms reported by Mocha. |
+| SQL Formatter | `cd research-repos/sql-formatter-org-sql-formatter && yarn jest test/unit/regexAndPosition.property.test.ts test/unit/utils.property.test.ts test/unit/expandPhrases.property.test.ts --runInBand` | 3 suites and 15 property tests passed; 1,500 generated cases (derived from 15 tests × 100 source-configured runs); 12.385 s reported by Jest. Selected-test coverage output: 94.54% statements, 85.29% branches, 96.15% functions, and 94.11% lines across the included source files. This is not whole-repository coverage. |
+| VSCodeVim | `cd research-repos/VSCodeVim-Vim && yarn build-test && MOCHA_GREP='fast-check utility properties|Reproduces overlapping history navigation race' xvfb-run -a yarn test` | Test build succeeded; 5 selected tests passed, including 4 properties (400 generated cases, derived from 4 tests × 100 source-configured runs) and the race scheduler property (100 generated schedules, source-configured). VS Code 1.148.0 was already installed. |
 
 Across Task 3, 23 property assertions passed for 2,300 generated cases.
 There were no property failures or counterexamples in these final seeded
 runs. A passing property is evidence only for the stated property and
 generated examples; it is not a proof of general correctness.
+
+The logs show runner commands and aggregate test results; they do not print
+the seed, generated-case total, or a shell exit-code line. The seed and 100
+runs are verified from the committed test sources. The 2,300 total is
+calculated from 23 executed properties at 100 runs each. The SQL Jest log
+reports suite/test totals rather than each test title; the committed source
+snapshots map the CSV titles to the tests selected by that command.
 
 ## Retained console output
 

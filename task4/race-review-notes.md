@@ -61,9 +61,11 @@ The review was limited to the three selected repositories and the source paths a
 
 ## Deadline verification
 
-On 2026-12-02 UTC, the test was rebuilt and rerun with fast-check 3.23.2,
-seed `6710`, and 100 generated scheduler cases. The focused VS Code extension
-host run passed the race reproduction and four utility properties. The test
+On 2026-12-02 UTC, the test was rebuilt and rerun with fast-check 3.23.2.
+The committed test source configures seed `6710` and 100 generated scheduler
+cases; the count is source-derived and not printed in the log. The focused VS
+Code extension host run passed the race reproduction and four utility
+properties. The test
 passed because its assertion expects the unexpected history entry; it is
 dynamic evidence of the bug, not a fix. The final run produced no new failing
 counterexample. See [`EXECUTION_EVIDENCE.md`](EXECUTION_EVIDENCE.md) for the

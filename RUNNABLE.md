@@ -1,13 +1,14 @@
-# Runnable Repositories
+# Repository Candidates and Historical Execution Evidence
 
-> The full-suite test counts below are historical project evidence. Their
-> original raw logs are not retained here and those full suites were not rerun
-> during the deadline verification. The current focused property-test runs are
-> recorded separately in `task3/EXECUTION_EVIDENCE.md`.
+> The following full-suite counts are claims retained from earlier project
+> notes. Their raw logs are not committed, so they cannot be verified from this
+> submission. They were not rerun during the deadline verification. Current
+> focused property-test runs are evidenced separately in
+> `task3/EXECUTION_EVIDENCE.md`.
 
-## Previously recorded full-suite executions
+## Unverified historical full-suite claims
 
-The following three repositories were installed and successfully tested in GitHub Codespaces:
+Earlier notes reported these full-suite outcomes:
 
 - **Chakroun-Anas-turbo-console-log** — unit test suite and added fast-check properties passed (30 tests total).
 - **sql-formatter-org-sql-formatter** — full test suite passed (4,904 tests, 59 snapshots).
@@ -15,7 +16,12 @@ The following three repositories were installed and successfully tested in GitHu
 
 ## Runnable candidates identified by configuration
 
-The following 273 repositories met the TypeScript threshold and had a root package.json with at least one npm script. This is a configuration-based candidate list, not proof that each repository installs, builds, or tests successfully. Only the three repositories above were individually executed and verified.
+The following 273 repositories met the TypeScript threshold and had a root
+package.json with at least one npm script. This is a configuration-based
+candidate list, not proof that each repository installs, builds, or tests
+successfully. The committed logs verify focused property tests in the three
+selected repositories; they do not verify the full-suite claims above. No
+other candidate has committed execution evidence.
 
 - 42Crunch-vscode-openapi
 - AlexCovizzi-vscode-sqlite

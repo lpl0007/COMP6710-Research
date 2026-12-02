@@ -27,9 +27,9 @@ These are historical inventory results; they have not been independently
 recomputed in Codespaces because the original dataset is on the user's local
 Windows machine and is not included in this repository.
 
-## Executed repositories
-The following selected source checkouts were used for the focused Task 3
-property tests and Task 4 race investigation:
+## Selected repositories
+The following source checkouts were used for focused Task 3 property tests;
+VSCodeVim was also used for the Task 4 race investigation:
 
 - Chakroun-Anas-turbo-console-log
 - sql-formatter-org-sql-formatter

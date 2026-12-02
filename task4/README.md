@@ -54,7 +54,8 @@ A scheduler-driven test was added to
 controls the completion order of document-opening operations and invokes
 the actual JumpTracker navigation method.
 
-The test uses seed `6710` and 100 scheduler runs. The successful focused run
+The committed test patch configures seed `6710` and 100 scheduler runs; the
+count is source-derived, not printed in the log. The successful focused run
 and its retained console output are documented in
 [`EXECUTION_EVIDENCE.md`](EXECUTION_EVIDENCE.md). A passing test means the
 test reproduced the unexpected history entry asserted by the test; it does

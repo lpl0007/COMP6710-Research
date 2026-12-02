@@ -107,8 +107,9 @@ share a suppression boolean; an earlier completion can clear it while a
 later operation remains pending, allowing a navigation event to be recorded
 as an unexpected new jump.
 
-The final scheduler test used seed `6710` and 100 generated schedules. It
-passed because its assertion expects the unexpected history entry. This is
+The committed scheduler test source configures seed `6710` and 100 generated
+schedules; the count is derived from the source settings, not printed in the
+log. It passed because its assertion expects the unexpected history entry. This is
 dynamic reproduction of the defect, not a fix. The final run emitted no new
 failing counterexample. Each `N` means that no race was confirmed in the
 reviewed path; it does not establish that the path is race-free.

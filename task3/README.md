@@ -20,9 +20,19 @@ The `task3-results.csv` file contains:
 - 582 TypeScript files marked `NOT_TESTED`.
 - 605 total data rows (excluding the header).
 
-The 23 passing entries represent 2,300 generated cases across 18 functions, with 100 cases per property and fixed fast-check seed `6710`. The exact commands, dependency versions, environment, outcomes, and retained console logs are in [`EXECUTION_EVIDENCE.md`](EXECUTION_EVIDENCE.md).
+The 23 passing entries represent 2,300 generated cases across 18 functions.
+The seed (`6710`) and 100 runs per property are configured in the committed
+test sources; the total is derived from those settings and the passing test
+counts, not printed in the logs. The exact commands, dependency versions,
+environment, outcomes, and retained console logs are in
+[`EXECUTION_EVIDENCE.md`](EXECUTION_EVIDENCE.md).
 
 `NOT_TESTED` means that a file was identified but was not covered by the completed property tests. It does not indicate a test failure.
+
+The assignment specifies `Passed` or `Failed` as the `Status` values. This
+submission additionally uses `NOT_TESTED` for uncovered files rather than
+mislabeling them as failures. A strict consumer of only the two specified
+values may require a separate coverage manifest.
 
 ## Function Inventory
 

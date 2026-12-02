@@ -4,8 +4,8 @@
 
 On 2026-12-02 UTC, the VSCodeVim test output was rebuilt and the focused
 extension-host tests were run in Codespaces Linux with Node.js v24.22.2,
-Yarn 1.22.22, VS Code 1.148.0, and fast-check 3.23.2. The test configures
-seed `6710` and 100 scheduler runs.
+Yarn 1.22.22, VS Code 1.148.0, and fast-check 3.23.2. The committed patch
+configures seed `6710` and 100 scheduler runs; the run count is source-derived.
 
 From the project root:
 
@@ -21,6 +21,11 @@ console output is
 [`vscodevim-property-race-seed6710-final.log`](../task3/execution-logs/vscodevim-property-race-seed6710-final.log).
 The VS Code host emitted DBus and extension-host warnings, but they did not
 cause test failures.
+
+The log records the passing test and process output, but does not print the
+fast-check seed or generated schedule count. Seed `6710` and 100 runs are
+configured in the committed test patch; the schedule count is derived from
+that configuration.
 
 ## Interpretation
 
